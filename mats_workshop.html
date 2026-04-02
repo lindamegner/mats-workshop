@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATS Tomography Data Workshop 2026</title>
+  <style>
+    /* ── Reset & base ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+      color: #1a1a2e;
+      background: #f7f9fc;
+      line-height: 1.6;
+    }
+
+    /* ── Colours ──────────────────────────────────── */
+    :root {
+      --navy:   #0d1b3e;
+      --blue:   #1a3a6b;
+      --teal:   #1b7f8a;
+      --light:  #e8f4f8;
+      --accent: #f0a500;
+    }
+
+    /* ── Navigation ───────────────────────────────── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(13, 27, 62, 0.95);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.8rem 2rem;
+    }
+    nav .logo { color: #fff; font-weight: 700; font-size: 1rem; letter-spacing: 0.04em; }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a { color: #cce4f0; text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    nav ul a:hover { color: var(--accent); }
+
+    /* ── Hero — shorter so program is visible quickly ─ */
+    .hero {
+      height: 60vh; min-height: 340px;
+      background:
+        linear-gradient(to bottom, rgba(13,27,62,0.60) 0%, rgba(13,27,62,0.30) 50%, rgba(13,27,62,0.80) 100%),
+        url('TomographyNLC.png') center/cover no-repeat;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 2rem; padding-top: 4rem;
+    }
+    .hero h1 {
+      color: #fff; font-size: clamp(1.6rem, 4.5vw, 2.8rem);
+      font-weight: 800; letter-spacing: 0.02em;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.7);
+    }
+    .hero .subtitle {
+      color: #c8e8f5; font-size: clamp(0.9rem, 2.2vw, 1.2rem);
+      margin: 0.5rem 0 1.2rem;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+    }
+    .hero .dates {
+      display: inline-block;
+      background: var(--accent); color: var(--navy);
+      font-weight: 700; font-size: 1rem;
+      padding: 0.45rem 1.3rem; border-radius: 999px;
+    }
+    .hero .image-credit {
+      position: absolute; bottom: 0.4rem; right: 0.8rem;
+      font-size: 0.65rem; color: rgba(255,255,255,0.45);
+    }
+
+    /* ── Section wrapper ──────────────────────────── */
+    section { padding: 4rem 2rem; max-width: 900px; margin: 0 auto; }
+    section h2 {
+      font-size: 1.8rem; color: var(--blue);
+      border-left: 5px solid var(--teal);
+      padding-left: 0.8rem; margin-bottom: 1.4rem;
+    }
+    section p { margin-bottom: 1rem; color: #333; }
+
+    /* ── Program ──────────────────────────────────── */
+    #program { background: var(--light); max-width: 100%; padding: 4rem 2rem; }
+    #program h2 { max-width: 900px; margin: 0 auto 1.4rem; }
+
+    .day {
+      background: #fff; border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      overflow: hidden; margin-bottom: 1.4rem;
+      max-width: 900px; margin-left: auto; margin-right: auto;
+    }
+    .day-header {
+      background: var(--blue); color: #fff;
+      padding: 0.85rem 1.4rem; font-weight: 700; font-size: 1rem;
+    }
+    .day-header span { color: var(--accent); margin-left: 0.5rem; font-weight: 400; font-size: 0.85rem; }
+    .session { padding: 0.65rem 1.4rem; border-bottom: 1px solid #eef1f5; }
+    .session:last-child { border-bottom: none; }
+    .session-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 0.25rem;
+    }
+    .event { display: flex; gap: 1rem; align-items: flex-start; padding: 0.3rem 0; }
+    .event time { min-width: 4.5rem; font-size: 0.85rem; font-weight: 600; color: var(--blue); padding-top: 0.05rem; }
+    .event p { font-size: 0.9rem; color: #333; margin: 0; }
+
+    /* ── Registration ─────────────────────────────── */
+    .form-card {
+      background: #fff; border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      padding: 2.5rem 2rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem; }
+    @media (max-width: 540px) { .form-row { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--blue); margin-bottom: 0.3rem; }
+    input[type="text"], input[type="email"], textarea {
+      width: 100%; padding: 0.6rem 0.85rem;
+      border: 1.5px solid #cdd8e3; border-radius: 7px;
+      font-size: 0.9rem; color: #1a1a2e; background: #fafcfd;
+      transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(27,127,138,0.15);
+    }
+    .field-group { margin-bottom: 1.2rem; }
+
+    /* Dietary checkboxes */
+    .diet-options {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 0.45rem; margin-top: 0.4rem;
+    }
+    .diet-options label {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.87rem; font-weight: 400; color: #333;
+      background: var(--light); border-radius: 6px; padding: 0.42rem 0.7rem;
+      cursor: pointer; transition: background 0.15s;
+    }
+    .diet-options label:hover { background: #cee8ef; }
+    .diet-options input[type="checkbox"] { accent-color: var(--teal); width: 15px; height: 15px; }
+
+    /* Upload */
+    .upload-area {
+      border: 2px dashed #a8c8d8; border-radius: 10px;
+      padding: 1.4rem; text-align: center;
+      background: #f0f7fb; cursor: pointer;
+      transition: border-color 0.2s, background 0.2s; position: relative;
+    }
+    .upload-area:hover { border-color: var(--teal); background: #e0f0f5; }
+    .upload-area input[type="file"] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+    }
+    .upload-area .upload-icon { font-size: 1.8rem; color: var(--teal); }
+    .upload-area p { font-size: 0.85rem; color: #555; margin: 0.25rem 0 0; }
+    .upload-area .hint { font-size: 0.75rem; color: #888; margin-top: 0.25rem; }
+    #file-name { font-size: 0.82rem; color: var(--teal); margin-top: 0.5rem; min-height: 1em; }
+
+    .btn-submit {
+      width: 100%; padding: 0.85rem;
+      background: var(--teal); color: #fff;
+      border: none; border-radius: 8px;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      transition: background 0.2s, transform 0.1s; margin-top: 0.5rem;
+    }
+    .btn-submit:hover { background: #155f68; }
+    .btn-submit:active { transform: scale(0.99); }
+    .btn-submit:disabled { background: #8ab8bd; cursor: not-allowed; }
+
+    #form-success {
+      display: none; text-align: center; padding: 2rem 1rem;
+      color: var(--teal); font-size: 1.1rem; font-weight: 600;
+    }
+    #form-error {
+      display: none; background: #fff0f0; border: 1px solid #f5c0c0;
+      color: #b00; border-radius: 8px; padding: 0.8rem 1rem;
+      font-size: 0.9rem; margin-bottom: 1rem;
+    }
+
+    /* ── Footer ───────────────────────────────────── */
+    footer {
+      background: var(--navy); color: #8ab0c8;
+      text-align: center; padding: 2rem 1rem; font-size: 0.85rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ──────────────────────────────────── -->
+<nav>
+  <span class="logo">MATS Workshop 2026</span>
+  <ul>
+    <li><a href="#program">Programme</a></li>
+    <li><a href="#registration">Registration</a></li>
+  </ul>
+</nav>
+
+<!-- ── Hero ────────────────────────────────────────── -->
+<header class="hero" style="position:relative;">
+  <h1>MATS Tomography Data Workshop</h1>
+  <p class="subtitle">Atmospheric gravity waves · Mesospheric airglow · Satellite tomography</p>
+  <span class="dates">13 – 16 April 2026</span>
+</header>
+
+<!-- ── Programme ────────────────────────────────────── -->
+<!-- ════════════════════════════════════════════════════
+     PROGRAMME — to update the schedule, edit the
+     <div class="event"> blocks below.
+     Each event has a <time> (e.g. 09:00) and a <p> text.
+     Add, remove, or reorder events freely.
+     ════════════════════════════════════════════════════ -->
+<div id="program">
+  <h2>Programme</h2>
+
+  <!-- ── Monday ── -->
+  <div class="day">
+    <div class="day-header">Monday, 13 April 2026 <span>Day 1</span></div>
+
+    <div class="session">
+      <div class="session-label">Morning</div>
+      <div class="event"><time>09:00</time><p>Welcome and practical information – <strong>Linda Megner</strong></p></div>
+      <div class="event"><time>09:30</time><p>Introduction to and update on MATS – <strong>Jörg Gumbel</strong></p></div>
+      <div class="event"><time>10:00</time><p>Level 1a processing and calibration of MATS data – <strong>Linda Megner</strong></p></div>
+      <div class="event"><time>10:30</time><p>Coffee break</p></div>
+      <div class="event"><time>11:00</time><p>The MATS satellite nadir imager – <strong>Julia Hetmanek</strong></p></div>
+      <div class="event"><time>11:30</time><p>Introduction to MATS Tomography</p></div>
+      <div class="event"><time>12:00</time><p>Lunch (venue TBD)</p></div>
+    </div>
+
+    <div class="session">
+      <div class="session-label">Afternoon</div>
+      <div class="event"><time>13:30</time><p>Measuring Gravity Waves in 3D Satellite Observations using Multi-Dimensional Spectral Analysis: Pros, Cons and Lessons Learned – <strong>Neil Hindley</strong></p></div>
+      <div class="event"><time>14:00</time><p>Gravity waves observed in mesosphere and lower thermosphere by the VIIRS satellite instrument – <strong>Phoebe Noble</strong></p></div>
+      <div class="event"><time>15:00</time><p>Coffee break</p></div>
+      <div class="event"><time>15:30</time><p>Global simulation of gravity waves using a new version of the HIgh Altitude Mechanistic general Circulation Model (HIAMCM) – <strong>Erich Becker</strong></p></div>
+    </div>
+
+    <div class="session">
+      <div class="session-label">Evening</div>
+      <div class="event"><time></time><p>Welcome reception</p></div>
+    </div>
+  </div>
+
+  <!-- ── Tuesday ── -->
+  <div class="day">
+    <div class="day-header">Tuesday, 14 April 2026 <span>Day 2</span></div>
+
+    <div class="session">
+      <div class="session-label">Morning</div>
+      <div class="event"><time>09:00</time><p>MATS tomography data processing and first glance at the dataset</p></div>
+      <div class="event"><time>10:00</time><p>Data workshop: assistance with downloading the dataset</p></div>
+      <div class="event"><time>10:30</time><p>Coffee break</p></div>
+      <div class="event"><time>12:00</time><p>Lunch (Nordic Museum)</p></div>
+    </div>
+
+    <div class="session">
+      <div class="session-label">Afternoon</div>
+      <div class="event"><time>13:30</time><p>Analysis of three-dimensional temperature observations with JUWAVE-S3D: determining wave vectors, GWMF and phase speed from narrow-track instruments – <strong>Peter Preusse</strong></p></div>
+      <div class="event"><time>14:00</time><p>SABER gravity wave observations in the mesosphere – <strong>Manfred Ern</strong></p></div>
+      <div class="event"><time>15:00</time><p>Coffee break</p></div>
+      <div class="event"><time>15:30</time><p>Data workshop continuation (assistance with downloading the dataset, if needed)</p></div>
+    </div>
+  </div>
+
+  <!-- ── Wednesday ── -->
+  <div class="day">
+    <div class="day-header">Wednesday, 15 April 2026 <span>Day 3</span></div>
+
+    <div class="session">
+      <div class="session-label">Morning</div>
+      <div class="event"><time>09:00</time><p>CORAL and ALIMA lidar – <strong>Natalie Kaifler</strong></p></div>
+      <div class="event"><time>09:30</time><p>New insights into retrieving particle size of noctilucent clouds from optical measurements – <strong>Christian von Savigny</strong></p></div>
+      <div class="event"><time>10:00</time><p>Influence of Gravity Waves and Turbulence on Noctilucent Clouds – <strong>Ashique Vellalassery</strong></p></div>
+      <div class="event"><time>10:30</time><p>Coffee break</p></div>
+      <div class="event"><time>11:00</time><p>Data workshop continuation: comparisons, data validation, questions, and discussions</p></div>
+      <div class="event"><time>12:00</time><p>Lunch (Stora Skuggan)</p></div>
+    </div>
+
+    <div class="session">
+      <div class="session-label">Afternoon</div>
+      <div class="event"><time>13:30</time><p>Data workshop continuation: comparisons, data validation, questions, and discussions</p></div>
+    </div>
+
+    <div class="session">
+      <div class="session-label">Evening</div>
+      <div class="event"><time></time><p>Excursion and workshop dinner</p></div>
+    </div>
+  </div>
+
+  <!-- ── Thursday ── -->
+  <div class="day">
+    <div class="day-header">Thursday, 16 April 2026 <span>Day 4</span></div>
+
+    <div class="session">
+      <div class="session-label">Morning</div>
+      <div class="event"><time>09:00</time><p>Summary from Wednesday: new questions, results, and ideas</p></div>
+      <div class="event"><time>12:00</time><p>Lunch (venue TBD)</p></div>
+    </div>
+
+    <div class="session">
+      <div class="session-label">Afternoon — Discussion &amp; Planning</div>
+      <div class="event"><time>13:00</time><p>Discussion and planning: ideas to improve the dataset, plans for further data processing, continued collaborations and planned publications</p></div>
+    </div>
+  </div>
+</div><!-- /program -->
+
+<!-- ── Registration ─────────────────────────────────── -->
+<section id="registration">
+  <h2>Registration</h2>
+  <p>Please complete the form below.</p>
+
+  <div class="form-card">
+    <div id="form-error"></div>
+
+    <form id="reg-form" method="POST" action="/register" novalidate>
+
+      <!-- Name -->
+      <div class="form-row">
+        <div>
+          <label for="first-name">First name *</label>
+          <input type="text" id="first-name" name="first_name" placeholder="Jane" required />
+        </div>
+        <div>
+          <label for="last-name">Last name *</label>
+          <input type="text" id="last-name" name="last_name" placeholder="Smith" required />
+        </div>
+      </div>
+
+      <!-- Dietary requirements -->
+      <div class="field-group">
+        <label>Dietary requirements</label>
+        <div class="diet-options">
+          <label><input type="checkbox" name="diet" value="no_restrictions" /> No restrictions</label>
+          <label><input type="checkbox" name="diet" value="vegetarian" /> Vegetarian</label>
+          <label><input type="checkbox" name="diet" value="vegan" /> Vegan</label>
+          <label><input type="checkbox" name="diet" value="gluten_free" /> Gluten-free</label>
+          <label><input type="checkbox" name="diet" value="halal" /> Halal</label>
+          <label><input type="checkbox" name="diet" value="kosher" /> Kosher</label>
+          <label><input type="checkbox" name="diet" value="nut_free" /> Nut-free</label>
+          <label><input type="checkbox" name="diet" value="dairy_free" /> Dairy-free</label>
+        </div>
+      </div>
+
+      <!-- Other dietary / special needs -->
+      <div class="field-group">
+        <label for="diet-other">Other dietary requirements or special needs</label>
+        <textarea id="diet-other" name="diet_other" rows="2"
+          placeholder="Describe any other dietary needs, allergies, or special requirements…"></textarea>
+      </div>
+
+      <!-- Meals -->
+      <div class="field-group">
+        <label>Meals — please tick the meals you will attend</label>
+        <div class="diet-options" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
+          <label><input type="checkbox" name="meals" value="lunch_mon" /> Lunch — Monday 13 April</label>
+          <label><input type="checkbox" name="meals" value="lunch_tue" /> Lunch — Tuesday 14 April</label>
+          <label><input type="checkbox" name="meals" value="lunch_wed" /> Lunch — Wednesday 15 April</label>
+          <label><input type="checkbox" name="meals" value="lunch_thu" /> Lunch — Thursday 16 April</label>
+          <label><input type="checkbox" name="meals" value="welcome_reception" /> Welcome reception — Monday evening</label>
+          <label><input type="checkbox" name="meals" value="workshop_dinner" /> Workshop dinner — Wednesday evening</label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submit-btn">Submit registration</button>
+    </form>
+
+    <div id="form-success">
+      ✅ Thank you for registering! Your information has been saved. We will be in touch shortly.
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ───────────────────────────────────────── -->
+<footer>
+  <p>MATS Tomography Data Workshop · 13–16 April 2026</p>
+  <p style="margin-top:0.4rem;">
+    Questions? Contact the organising committee at
+    <a href="mailto:linda@misu.su.se">linda@misu.su.se</a>
+  </p>
+</footer>
+
+<!-- ── Scripts ──────────────────────────────────────── -->
+<script>
+  // Live filename preview
+  function updateFileLabel() {
+    const fileInput = document.getElementById('presentation-file');
+    const label = document.getElementById('file-name');
+    if (!fileInput.files[0]) { label.textContent = ''; return; }
+    const first = document.getElementById('first-name').value.trim() || 'Firstname';
+    const last  = document.getElementById('last-name').value.trim()  || 'Lastname';
+    const ext   = fileInput.files[0].name.split('.').pop();
+    label.textContent = `Selected: ${fileInput.files[0].name}  →  will be saved as  ${first}_${last}.${ext}`;
+  }
+  document.getElementById('presentation-file').addEventListener('change', updateFileLabel);
+  document.getElementById('first-name').addEventListener('input', updateFileLabel);
+  document.getElementById('last-name').addEventListener('input', updateFileLabel);
+
+  // Submit via fetch so the page stays on the same URL
+  document.getElementById('reg-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const first = document.getElementById('first-name').value.trim();
+    const last  = document.getElementById('last-name').value.trim();
+    const errorDiv = document.getElementById('form-error');
+    errorDiv.style.display = 'none';
+
+    if (!first || !last) {
+      errorDiv.textContent = 'Please fill in your first name and last name.';
+      errorDiv.style.display = 'block';
+      return;
+    }
+
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Submitting…';
+
+    const data = new FormData(this);
+
+    try {
+      const resp = await fetch('/register', { method: 'POST', body: data });
+      if (resp.ok) {
+        this.style.display = 'none';
+        document.getElementById('form-success').style.display = 'block';
+      } else {
+        const msg = await resp.text();
+        errorDiv.textContent = 'Server error: ' + msg;
+        errorDiv.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Submit registration';
+      }
+    } catch (err) {
+      errorDiv.textContent = 'Could not reach the server. Please make sure server.py is running.';
+      errorDiv.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Submit registration';
+    }
+  });
+</script>
+
+</body>
+</html>
